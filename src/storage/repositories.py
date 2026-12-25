@@ -92,7 +92,7 @@ class TrackedItemRepository:
                 (
                     item.name.strip(),
                     item.query.strip(),
-                    item.item_type.value,
+                    item.item_type.value if isinstance(item.item_type, ItemType) else str(item.item_type),
                     item.providers_csv,
                     item.min_price,
                     item.max_price,
@@ -129,7 +129,7 @@ class TrackedItemRepository:
                 (
                     item.name.strip(),
                     item.query.strip(),
-                    item.item_type.value,
+                    item.item_type.value if isinstance(item.item_type, ItemType) else str(item.item_type),
                     item.providers_csv,
                     item.min_price,
                     item.max_price,

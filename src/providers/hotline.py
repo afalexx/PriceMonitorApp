@@ -62,10 +62,15 @@ class HotlineProvider(PriceProvider):
         cards = soup.select(", ".join(card_selectors))
         for card in cards:
             title_el = card.select_one(
-                "a.list-item__title, a.item-title, .list-item__title a, .item-title a"
+                "a.item-title, a.list-item__title, .list-item__title a, .item-title a"
             )
             price_el = card.select_one(
-                ".list-item__value-price, .price__value, .stick-pull .value"
+                ".list-item__value--overlay .text-md, "
+                ".list-item__value--overlay .text-orange, "
+                ".list-item__value--overlay, "
+                ".list-item__value-price, "
+                ".price__value, "
+                ".stick-pull .value"
             )
             if not title_el or not price_el:
                 continue

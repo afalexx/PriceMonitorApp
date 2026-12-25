@@ -82,14 +82,37 @@ def test_hotline_parse_html():
     provider = HotlineProvider()
     html = """
     <div class="list-item">
-        <a class="list-item__title" href="/ua/computer-moduli-pamyati/kingston-ddr5-8gb/">
-            Kingston 8 GB DDR5 4800 MHz
+        <a class="item-title" href="/ua/computer-videokarty/asus-dual-rtx4060ti-o8g-evo/">
+            ASUS DUAL-RTX4060TI-O8G-EVO
         </a>
-        <div class="list-item__value-price">1 089 грн</div>
+        <div class="list-item__value--overlay m_b-5">
+            <div class="text-md text-orange text-lh--1">33\xa0224 – 37\xa0799 ₴</div>
+        </div>
     </div>
     """
     offers = provider.parse_html(html)
     assert len(offers) == 1
     assert offers[0].provider == "Hotline"
-    assert offers[0].price == 1089.0
-    assert offers[0].url == "https://hotline.ua/ua/computer-moduli-pamyati/kingston-ddr5-8gb/"
+    assert offers[0].price == 33224.0
+    assert offers[0].url == "https://hotline.ua/ua/computer-videokarty/asus-dual-rtx4060ti-o8g-evo/"
+
+
+def test_rozetka_parse_product_detail_and_id_extraction():
+    provider = RozetkaProvider()
+    v7_payload = {"data": {"goods": [{"id": 615754262}, {"id": 436932524}]}}
+    assert provider.extract_product_ids(v7_payload) == [615754262, 436932524]
+
+    detail_payload = {
+        "data": {
+            "id": 436932524,
+            "title": "ASUS GeForce RTX 4060 Ti 8GB",
+            "price": 19999,
+            "href": "https://hard.rozetka.com.ua/ua/436932524/p436932524/",
+            "sell_status": "available",
+            "seller": {"title": "Rozetka"},
+        }
+    }
+    offer = provider.parse_product_detail(detail_payload)
+    assert offer is not None
+    assert offer.price == 19999.0
+    assert offer.store_name == "Rozetka"

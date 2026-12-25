@@ -183,7 +183,7 @@ class ItemDialog(QDialog):
             id=self.existing_item.id if self.existing_item else None,
             name=name,
             query=query,
-            item_type=self.type_combo.currentData(),
+            item_type=ItemType(self.type_combo.currentData()),
             providers=chosen_providers,
             min_price=min_price,
             max_price=max_price,
